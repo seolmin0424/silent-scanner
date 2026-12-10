@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>무음 스캐너</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="무음 스캐너">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 촬영 화면 -->
+<section id="cam" class="view active">
+  <video id="video" playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+  <div id="flash"></div>
+  <div id="camMsg" hidden></div>
+  <canvas id="liveCanvas"></canvas>
+  <div id="focusRing"></div>
+  <!-- 오른쪽 위: 촬영 버튼, 그 아래 스캔 목록 -->
+  <div class="rightcol">
+    <button id="shutterBtn" class="shutter" aria-label="촬영"></button>
+    <button id="reviewBtn" class="thumb-btn" aria-label="스캔 목록">
+      <img id="lastThumb" alt="">
+      <span id="countBadge">0</span>
+    </button>
+  </div>
+  <!-- 아래: 전/후면 전환, 플래시 -->
+  <div class="bottombar">
+    <button id="flipBtn" class="pill">⇄ <span id="facingLabel">후면</span></button>
+    <button id="cropBtn" class="pill">자동 자르기 켬</button>
+    <button id="torchBtn" class="pill" hidden>⚡ 플래시</button>
+  </div>
+</section>
+
+<!-- 목록 / 공유 화면 -->
+<section id="review" class="view">
+  <header class="bar">
+    <button id="backToCam" class="text-btn">‹ 더 찍기</button>
+    <h1>스캔 <span id="pageCount">0</span>장</h1>
+    <button id="clearBtn" class="text-btn danger">전체 삭제</button>
+  </header>
+  <div class="sharebar">
+    <button id="saveImgBtn" class="primary alt">이미지 저장</button>
+    <button id="shareImgBtn" class="primary">이미지로 공유</button>
+  </div>
+  <p class="grid-hint">사진을 누르면 크게 보기 · 꾹 누르면 삭제</p>
+  <div id="grid"></div>
+  <p id="emptyMsg" hidden>아직 스캔한 페이지가 없어요.</p>
+</section>
+
+<!-- 페이지 화면: 기본은 결과 보기(확대/축소), 자르기는 버튼으로 들어감 -->
+<section id="edit" class="view">
+  <header class="bar">
+    <button id="editBack" class="text-btn">‹ 목록</button>
+    <h1 id="editTitle">1쪽</h1>
+    <button id="delBtn" class="text-btn danger">삭제</button>
+  </header>
+
+  <div id="viewer">
+    <img id="viewImg" alt="">
+    <div id="viewBusy" hidden>처리 중…</div>
+  </div>
+  <div id="stage" hidden>
+    <div id="frame">
+      <img id="editImg" alt="">
+      <svg id="overlay"></svg>
+    </div>
+  </div>
+
+  <div class="tools" id="viewTools">
+    <div class="seg" id="filterSeg">
+      <button data-f="scan">문서(흑백)</button>
+      <button data-f="color">컬러 보정</button>
+      <button data-f="orig">원본</button>
+    </div>
+    <div class="row two">
+      <button id="openCropBtn">✂ 자르기</button>
+      <button id="rotBtn">회전 ↻</button>
+    </div>
+    <p class="tools-hint">두 손가락으로 확대 · 두 번 탭하면 확대/원래대로</p>
+  </div>
+  <div class="tools" id="cropTools" hidden>
+    <div class="row">
+      <button id="autoBtn">자동 맞춤</button>
+      <button id="fullBtn">자르지 않기</button>
+      <button id="cropCancel">취소</button>
+      <button id="cropApply" class="strong">적용</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
+<script src="detect.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
